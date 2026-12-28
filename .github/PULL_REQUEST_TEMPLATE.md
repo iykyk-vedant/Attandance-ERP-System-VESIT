@@ -1,25 +1,21 @@
-## 📌 Description
-<!-- Provide a brief description of the changes introduced in this PR -->
+## What changed and why?
+<!-- Describe the problem and the smallest change that solves it. -->
 
-## 🔗 Related Issue
-<!-- Link to the issue this PR addresses -->
-Closes #
+## Related issue
+<!-- Link the assigned issue; use Closes #123 only if fully resolved. List prerequisite PRs. -->
 
-## 🧩 Type of Change
-- [ ] 🐛 Bug fix (non-breaking change which fixes an issue)
-- [ ] 🚀 New feature (non-breaking change which adds functionality)
-- [ ] 🛠️ Refactoring / Code cleanup
-- [ ] 📖 Documentation update
-- [ ] ⚙️ CI/CD or DevOps configuration
+## Verification
+<!-- List commands run, results, manual checks, and anything not run. Include synthetic screenshots or reproductions when useful. -->
 
-## 🧪 Testing Performed
-<!-- Describe the tests you ran to verify your changes -->
-- [ ] Automated tests passing (`mvn clean test` / zero compilation errors)
-- [ ] Manually tested endpoint / UI flow
-- [ ] No regression on existing student or faculty workflows
+## Compatibility and risks
+<!-- Note migrations, API changes, authorization, privacy or rollback considerations. Write N/A if none. -->
 
-## 🛡️ Contributor Checklist
-- [ ] My code follows the project's coding conventions
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have not committed any secrets, API keys, or `.env` credentials
-- [ ] All external API calls respect the strictly read-only scope
+## Checklist
+- [ ] The issue was claimed before coding; this PR is scoped to it.
+- [ ] Relevant tests cover behavior and regressions; I updated affected documentation.
+- [ ] No secrets, real student records, medical proof or generated build artifacts are included.
+- [ ] I preserved applicable authorization, attendance idempotency and audited corrections, and did not edit applied Flyway migrations.
+- [ ] I can explain the changes and have disclosed material AI assistance below, if used.
+
+## AI assistance (if applicable)
+<!-- Describe assistance and the verification you performed; leave N/A if not used. -->
