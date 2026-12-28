@@ -41,11 +41,20 @@ container=$(docker run --rm -d \
 binding=$(docker port "$container" 5432/tcp)
 export DATABASE_URL="jdbc:postgresql://${binding}/openattend_ci"
 
+# The temporary PostgreSQL initialization server only listens on its Unix socket.
+database_ready=false
 for attempt in {1..30}; do
-  if docker exec "$container" pg_isready -U "$DB_USERNAME" -d openattend_ci >/dev/null 2>&1; then break; fi
+  if docker exec -e PGPASSWORD="$DB_PASSWORD" -e PGCONNECT_TIMEOUT=2 "$container" \
+    psql -h 127.0.0.1 -U "$DB_USERNAME" -d openattend_ci -X -w -Atqc 'SELECT 1' >/dev/null 2>&1; then
+    database_ready=true
+    break
+  fi
   sleep 1
 done
-docker exec "$container" pg_isready -U "$DB_USERNAME" -d openattend_ci >/dev/null
+if [[ "$database_ready" != true ]]; then
+  echo "Disposable PostgreSQL did not accept authenticated TCP connections." >&2
+  exit 1
+fi
 
 # Ignore inherited Spring/JVM configuration so only the disposable DB is used.
 env -i PATH="$PATH" HOME="$HOME" LANG=C.UTF-8 \
