@@ -1,25 +1,25 @@
 <p align="center">
-  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT">
+  <a href="https://github.com/iykyk-vedant/OpenAttend">
     <img src="assets/banner-dark.png" alt="OpenAttend Banner" width="100%" style="border-radius: 12px;">
   </a>
 </p>
 
 <p align="center">
-  <strong>Next-generation, high-performance attendance & academic ERP platform tailored for educational institutions.</strong><br/>
-  10-second absentee marking, offline classroom sync, automated NAAC/NBA teaching diary, 1-click notice-board PDF generation, and mathematical safe-skips prediction.
+  <strong>Open-source attendance ERP for colleges and educational institutions.</strong><br/>
+  Roadmap: fast absentee marking, offline classroom sync, academic diary, reporting, and mathematical attendance prediction.
 </p>
 
 <p align="center">
   <a href="docs/PRD.md"><strong>Documentation »</strong></a> •
   <a href="docs/architecture.md"><strong>Architecture »</strong></a> •
-  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues"><strong>Contributor Issues »</strong></a> •
-  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/milestones"><strong>Milestones »</strong></a> •
+  <a href="https://github.com/iykyk-vedant/OpenAttend/issues"><strong>Contributor Issues »</strong></a> •
+  <a href="https://github.com/iykyk-vedant/OpenAttend/milestones"><strong>Milestones »</strong></a> •
   <a href="CONTRIBUTING.md"><strong>Contribute »</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/actions/workflows/ci.yml">
-    <img src="https://img.shields.io/github/actions/workflow/status/iykyk-vedant/Attandance-ERP-System-VESIT/ci.yml?branch=main&label=CI%20Pipeline&logo=github&style=flat-square&color=2F6F5E" alt="CI Status"/>
+  <a href="https://github.com/iykyk-vedant/OpenAttend/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/iykyk-vedant/OpenAttend/ci.yml?branch=main&label=CI%20Pipeline&logo=github&style=flat-square&color=2F6F5E" alt="CI Status"/>
   </a>
   <a href="https://www.oracle.com/java/technologies/javase/jdk21-archive-downloads.html">
     <img src="https://img.shields.io/badge/Java-21%20LTS-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java 21 LTS"/>
@@ -30,19 +30,25 @@
   <a href="https://www.postgresql.org/">
     <img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16"/>
   </a>
-  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/blob/main/LICENSE">
+  <a href="https://github.com/iykyk-vedant/OpenAttend/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/License-MIT-blue.svg?style=flat-square" alt="License: MIT"/>
   </a>
-  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22">
+  <a href="https://github.com/iykyk-vedant/OpenAttend/issues?q=is%3Aopen+is%3Aissue+label%3A%22good+first+issue%22">
     <img src="https://img.shields.io/badge/PRs-Welcome-brightgreen.svg?style=flat-square" alt="PRs Welcome"/>
   </a>
 </p>
 
 ---
 
+## Built for colleges, not just one campus
+
+OpenAttend began as a student-built project for VESIT. The next goal is a configurable, self-hosted attendance ERP: one independent installation and PostgreSQL database per institution. College branding, academic structure, roster mapping, attendance policies and first-run setup are planned in the [Configurable College ERP milestone](https://github.com/iykyk-vedant/OpenAttend/milestone/7).
+
+**Current status:** the existing application and demo are VESIT-oriented. The configuration milestone describes work still to be implemented and verified; do not use the demo with real student records. The [institution deployment design](docs/institution-deployment.md) explains scope and verification criteria.
+
 ## 💡 Why OpenAttend?
 
-Traditional college ERP systems are clunky, slow, and despised by both faculty and students. Teachers are forced into tedious 75-checkbox marking forms that waste lecture time, while students have no visibility into whether they are crossing the 75% defaulter threshold.
+Manual attendance takes time away from lectures, and students need clear attendance status. OpenAttend aims to simplify both workflows. The comparison below describes the intended experience, not a guarantee that each feature has shipped.
 
 **OpenAttend** re-architects campus attendance around real engineering college workflows:
 
@@ -164,23 +170,23 @@ Review the original ERP milestones below and the [engineering roadmap](docs/ROAD
 
 | # | Task | Milestone | Area | Difficulty |
 |:---:|---|:---:|:---:|:---:|
-| **#1** | [Master Semester Excel Roster Upload & Parser](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/1) | Phase 1 | `backend` | 🟢 Beginner |
-| **#2** | [Faculty-to-Subject & Batch Allocation API](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/2) | Phase 1 | `backend` | 🟡 Intermediate |
-| **#3** | [High-Speed Attendance Marking UI (Absentees Mode)](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/3) | Phase 2 | `frontend` | 🟡 Intermediate |
-| **#4** | [Fast Attendance Submission API with Idempotency](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/4) | Phase 2 | `backend` | 🟡 Intermediate |
-| **#5** | [48-Hour Attendance Correction Window & Audit](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/5) | Phase 2 | `backend` | 🟢 Beginner |
-| **#6** | [1-Click Defaulter List Generator (Excel/CSV)](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/6) | Phase 3 | `reporting` | 🟡 Intermediate |
-| **#7** | [Official Notice-Board Ready Defaulter PDF](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/7) | Phase 3 | `frontend` | 🟢 Beginner |
-| **#8** | [NAAC/NBA Course Teaching Diary ("Topics Covered")](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/8) | Phase 3 | `backend` | 🟢 Beginner |
-| **#9** | [Mobile-First Student Dashboard & Percentage Rings](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/9) | Phase 4 | `frontend` | 🟡 Intermediate |
-| **#10** | [Safe Skips & Attendance Recovery Calculator](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/10) | Phase 4 | `core-logic` | 🟢 Beginner |
-| **#11** | [Automated 75% Attendance Warning Notifications](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/11) | Phase 4 | `backend` | 🟡 Intermediate |
-| **#12** | [Paperless Official Duty (OD) & Medical Leave Portal](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/12) | Phase 4 | `fullstack` | 🔴 Advanced |
-| **#13** | [Proxy / Substitute Lecture Delegation & Audit](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/13) | Phase 4 | `backend` | 🟡 Intermediate |
-| **#14** | [Offline Classroom Attendance Caching with Auto-Sync](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/14) | Phase 2 | `pwa` | 🔴 Advanced |
-| **#15** | [One-Command Docker Compose & Sample Excel Seeding](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues/15) | Phase 1 | `devops` | 🟢 Beginner |
+| **#1** | [Master Semester Excel Roster Upload & Parser](https://github.com/iykyk-vedant/OpenAttend/issues/1) | Phase 1 | `backend` | 🟢 Beginner |
+| **#2** | [Faculty-to-Subject & Batch Allocation API](https://github.com/iykyk-vedant/OpenAttend/issues/2) | Phase 1 | `backend` | 🟡 Intermediate |
+| **#3** | [High-Speed Attendance Marking UI (Absentees Mode)](https://github.com/iykyk-vedant/OpenAttend/issues/3) | Phase 2 | `frontend` | 🟡 Intermediate |
+| **#4** | [Fast Attendance Submission API with Idempotency](https://github.com/iykyk-vedant/OpenAttend/issues/4) | Phase 2 | `backend` | 🟡 Intermediate |
+| **#5** | [48-Hour Attendance Correction Window & Audit](https://github.com/iykyk-vedant/OpenAttend/issues/5) | Phase 2 | `backend` | 🟢 Beginner |
+| **#6** | [1-Click Defaulter List Generator (Excel/CSV)](https://github.com/iykyk-vedant/OpenAttend/issues/6) | Phase 3 | `reporting` | 🟡 Intermediate |
+| **#7** | [Official Notice-Board Ready Defaulter PDF](https://github.com/iykyk-vedant/OpenAttend/issues/7) | Phase 3 | `frontend` | 🟢 Beginner |
+| **#8** | [NAAC/NBA Course Teaching Diary ("Topics Covered")](https://github.com/iykyk-vedant/OpenAttend/issues/8) | Phase 3 | `backend` | 🟢 Beginner |
+| **#9** | [Mobile-First Student Dashboard & Percentage Rings](https://github.com/iykyk-vedant/OpenAttend/issues/9) | Phase 4 | `frontend` | 🟡 Intermediate |
+| **#10** | [Safe Skips & Attendance Recovery Calculator](https://github.com/iykyk-vedant/OpenAttend/issues/10) | Phase 4 | `core-logic` | 🟢 Beginner |
+| **#11** | [Automated 75% Attendance Warning Notifications](https://github.com/iykyk-vedant/OpenAttend/issues/11) | Phase 4 | `backend` | 🟡 Intermediate |
+| **#12** | [Paperless Official Duty (OD) & Medical Leave Portal](https://github.com/iykyk-vedant/OpenAttend/issues/12) | Phase 4 | `fullstack` | 🔴 Advanced |
+| **#13** | [Proxy / Substitute Lecture Delegation & Audit](https://github.com/iykyk-vedant/OpenAttend/issues/13) | Phase 4 | `backend` | 🟡 Intermediate |
+| **#14** | [Offline Classroom Attendance Caching with Auto-Sync](https://github.com/iykyk-vedant/OpenAttend/issues/14) | Phase 2 | `pwa` | 🔴 Advanced |
+| **#15** | [One-Command Docker Compose & Sample Excel Seeding](https://github.com/iykyk-vedant/OpenAttend/issues/15) | Phase 1 | `devops` | 🟢 Beginner |
 
-👉 **[Browse All Issues on GitHub](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues)**
+👉 **[Browse All Issues on GitHub](https://github.com/iykyk-vedant/OpenAttend/issues)**
 
 ---
 
@@ -190,8 +196,8 @@ Review the original ERP milestones below and the [engineering roadmap](docs/ROAD
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT.git
-cd Attandance-ERP-System-VESIT
+git clone https://github.com/iykyk-vedant/OpenAttend.git
+cd OpenAttend
 
 # 2. Spin up PostgreSQL & Backend
 docker compose up -d
@@ -259,5 +265,5 @@ bash scripts/smoke-test.sh
 <p align="center">
   <img src="assets/icon.png" alt="OpenAttend Icon" width="48" height="48" style="vertical-align: middle; border-radius: 8px;" />
   <br/><br/>
-  <sub>OpenAttend is an open-source academic initiative built for VESIT. Released under the <a href="LICENSE">MIT License</a>.</sub>
+  <sub>OpenAttend started at VESIT and is evolving into an institution-configurable open-source project. Released under the <a href="LICENSE">MIT License</a>.</sub>
 </p>

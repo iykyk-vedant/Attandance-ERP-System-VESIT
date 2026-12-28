@@ -1,15 +1,15 @@
 # Contributing to OpenAttend — VESIT
 
-Thank you for your interest in contributing to OpenAttend! We welcome contributions from students, researchers, and developers.
+Thank you for your interest in contributing to OpenAttend! We welcome students, educators and developers from all institutions. See the [configurable college ERP roadmap](docs/institution-deployment.md) for new contribution opportunities.
 
 ---
 
 ## 🧭 Finding Issues to Work On
 
-Check out our **[GitHub Issues](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues)**:
+Check out our **[GitHub Issues](https://github.com/iykyk-vedant/OpenAttend/issues)**:
 - Filter by label **`good first issue`** for beginner-friendly starter tasks.
 - Browse by area: `area: backend`, `area: frontend`, `area: pwa`, `area: devops`, `area: reporting`.
-- Browse our roadmap milestones: **[GitHub Milestones](https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/milestones)**.
+- Browse our roadmap milestones: **[GitHub Milestones](https://github.com/iykyk-vedant/OpenAttend/milestones)**.
 
 > [!IMPORTANT]
 > **Claim Before You Code**: Please comment on an issue to get assigned before you start working on it. This prevents duplicate effort and ensures smooth collaboration!
@@ -20,8 +20,8 @@ Check out our **[GitHub Issues](https://github.com/iykyk-vedant/Attandance-ERP-S
 
 ### 1. Fork & Clone
 ```bash
-git clone https://github.com/YOUR_USERNAME/Attandance-ERP-System-VESIT.git
-cd Attandance-ERP-System-VESIT
+git clone https://github.com/YOUR_USERNAME/OpenAttend.git
+cd OpenAttend
 ```
 
 ### 2. Start PostgreSQL Database

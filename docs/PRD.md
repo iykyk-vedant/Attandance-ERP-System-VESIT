@@ -2,8 +2,8 @@
 
 **Working Title:** OpenAttend — Native Attendance ERP System  
 **Document Type:** Software Requirements Specification & Product Requirements Document  
-**Target Institution:** Vivekanand Education Society's Institute of Technology (VESIT) & Engineering Colleges  
-**Status:** Approved v2.0 (Native ERP Architecture)  
+**Target Institution:** Colleges and educational institutions (original reference workflow: VESIT)
+**Status:** Approved v2.0 (Native ERP Architecture); institution configuration is a planned extension, see [deployment design](institution-deployment.md)
 **Audience:** Engineering, Faculty, Open-Source Contributors  
 
 ---

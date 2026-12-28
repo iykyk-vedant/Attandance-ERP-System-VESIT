@@ -1,6 +1,6 @@
 # OpenAttend — System Architecture & Database Schema
 
-OpenAttend is a high-speed, full-fledged **Native Attendance ERP System** tailored for engineering colleges (specifically VESIT) to replace cumbersome Google Forms and manual spreadsheets.
+OpenAttend is a high-speed, full-fledged **Native Attendance ERP System** originally tailored for VESIT to replace cumbersome Google Forms and manual spreadsheets. The [institution deployment design](institution-deployment.md) extends this architecture to configurable, independent college installations; existing diagrams describe the original reference workflow.
 
 ---
 
