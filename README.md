@@ -12,8 +12,8 @@
 <p align="center">
   <a href="docs/PRD.md"><strong>Documentation »</strong></a> •
   <a href="docs/architecture.md"><strong>Architecture »</strong></a> •
-  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues"><strong>15 Contributor Issues »</strong></a> •
-  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/milestones"><strong>4 Milestones »</strong></a> •
+  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/issues"><strong>Contributor Issues »</strong></a> •
+  <a href="https://github.com/iykyk-vedant/Attandance-ERP-System-VESIT/milestones"><strong>Milestones »</strong></a> •
   <a href="CONTRIBUTING.md"><strong>Contribute »</strong></a>
 </p>
 
@@ -158,9 +158,9 @@ flowchart TD
 
 ---
 
-## 🎯 Structured Contributor Roadmap (15 Issues)
+## 🎯 Core Contributor Roadmap
 
-OpenAttend is actively maintained with **15 open issues** ready for contributors:
+Review the original ERP milestones below and the [engineering roadmap](docs/ROADMAP.md) for current foundation, quality and optional analytics work. Check live issue and PR status before claiming work.
 
 | # | Task | Milestone | Area | Difficulty |
 |:---:|---|:---:|:---:|:---:|
@@ -225,19 +225,28 @@ OpenAttend enforces automated testing across every milestone:
 
 ```bash
 cd backend
-mvn clean test
+mvn clean verify
 ```
 
 ```text
 [INFO] Results:
-[INFO] Tests run: 35, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
+```
+
+The test count evolves as contributors add coverage. Confirm zero failures and errors. To verify the packaged application against a disposable PostgreSQL 16 database using synthetic data, run from `backend` (requires Bash, Docker, OpenSSL, curl and jq):
+
+```bash
+bash scripts/smoke-test.sh
 ```
 
 ---
 
 ## 📄 Documentation
 
+- [**Engineering Roadmap**](docs/ROADMAP.md)
+- [**Maintainer Guide**](docs/maintainers.md)
+- [**Security Policy**](SECURITY.md)
+- [**Code of Conduct**](CODE_OF_CONDUCT.md)
 - [**System Architecture & Data Flows**](docs/architecture.md)
 - [**Product Requirements Document (PRD)**](docs/PRD.md)
 - [**Frontend Design Tokens & UI Specs**](docs/UI.md)
