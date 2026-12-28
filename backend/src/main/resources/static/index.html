@@ -287,8 +287,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--state-safe);
-      animation: pulse-glow 2s infinite ease-in-out;
+      background: var(--state-neutral);
     }
 
     @keyframes pulse-glow {
@@ -1159,6 +1158,8 @@
     .app-shell { width: 100%; }
     .view-pane, .form-group, .hero-metrics { min-width: 0; }
     .hero-ring-card { gap: 1.5rem; padding: 1.5rem; }
+    .ring-center-val { font-size: 32px; }
+    #pane-faculty-marking > .admin-hero-banner { display: none; }
     .ring-wrapper { flex: 0 0 140px; }
     .stats-kpi-grid { flex-wrap: wrap; gap: 1rem 2rem; }
     .student-info-row, .sc-footer { flex-wrap: wrap; }
@@ -1222,7 +1223,9 @@
       }
       .nav-item.active { border-left: none; border-bottom: 3px solid var(--accent); }
       header.topbar { position: static; height: auto; padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.75rem; }
-      .topbar-left, .topbar-right { min-width: 0; flex-wrap: wrap; gap: 0.5rem; }
+      .topbar-left, .topbar-right { min-width: 0; gap: 0.5rem; }
+      .topbar-left { width: 100%; }
+      .topbar-right { flex-wrap: wrap; }
       .topbar-logo-mobile { display: block; flex-shrink: 0; }
       .page-title { font-size: 1rem; overflow-wrap: anywhere; }
       .topbar-right { width: 100%; justify-content: space-between; }
@@ -1230,9 +1233,12 @@
       .mobile-signout, .theme-toggle-btn { display: inline-flex; align-items: center; min-height: 44px; }
       .content-viewport { padding: 1rem; gap: 1rem; }
       .view-pane { gap: 1rem; }
-      .hero-ring-card { padding: 1rem; flex-direction: column; align-items: stretch; gap: 1rem; }
-      .ring-wrapper { flex-basis: auto; align-self: center; }
-      .hero-metrics { gap: 0.75rem; }
+      .hero-ring-card { padding: 1rem; flex-wrap: wrap; align-items: center; gap: 1rem; }
+      .ring-wrapper { flex: 0 0 116px; width: 116px; height: 116px; margin: 0 auto; }
+      .ring-wrapper svg { width: 116px; height: 116px; }
+      .ring-center-val { font-size: 26px; }
+      .ring-center-lbl { font-size: 10px; }
+      .hero-metrics { flex: 1 1 150px; gap: 0.75rem; }
       .stats-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
       .student-name { font-size: 1.25rem; }
       .predictor-callout-card, .subject-card, .form-panel { padding: 1rem; }
@@ -1416,7 +1422,7 @@
         <div class="topbar-right">
           <div class="sync-pulse-bar">
             <div class="pulse-dot"></div>
-            <span id="sync-pulse-text">Synced 4m ago • Google Sheets API</span>
+            <span id="sync-pulse-text">Attendance workspace</span>
           </div>
           <button class="theme-toggle-btn" onclick="toggleTheme()">🌗 Theme</button>
           <button type="button" id="mobile-signout" class="theme-toggle-btn mobile-signout" onclick="handleLogout()" hidden>Sign out</button>
@@ -2204,11 +2210,11 @@
         'predictor': 'Attendance Predictor',
         'history': 'Attendance History',
         'notifications': 'Notifications',
-        'faculty-marking': 'Faculty — Live Classroom Attendance (Absentees Mode)',
-        'faculty-history': 'Faculty — Recorded Sessions & 48h Corrections',
-        'ct-defaulters': 'Class Teacher — Defaulter Notice (<75%)',
-        'admin-roster': 'Admin — Master Roster Import',
-        'admin-logs': 'Admin — System Audit Logs'
+        'faculty-marking': 'Mark attendance',
+        'faculty-history': 'Session history',
+        'ct-defaulters': 'Defaulter report',
+        'admin-roster': 'Roster import',
+        'admin-logs': 'Audit log'
       };
       document.getElementById('view-title').textContent = titles[viewId] || 'OpenAttend';
 

@@ -21,14 +21,15 @@ const server = http.createServer(async (req, res) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const url = 'http://127.0.0.1:' + server.address().port;
 const checks = [];
+const screenshotDir = process.env.SCREENSHOT_DIR;
 async function check(label, fn) {
   try { await fn(); checks.push({ label, pass: true }); }
   catch (error) { checks.push({ label, pass: false, error: error.message }); }
 }
 const browser = await chromium.launch({ headless: true });
 try {
-  for (const width of [375, 768, 1280]) {
-    const context = await browser.newContext({ viewport: { width, height: 820 }, serviceWorkers: 'block' });
+  for (const [width,height] of [[320,568],[375,820],[667,375],[768,820],[1280,820]]) {
+    const context = await browser.newContext({ viewport: { width, height }, serviceWorkers: 'block' });
     await context.route('**/api/**', route => route.fulfill({
       json: route.request().url().includes('/faculty/roster') ? {success:true, roster:[
         {studentId:'fiction-1', rollNo:'R01',name:'Example Student One', division:'D12B',batch:'B1'},
@@ -58,6 +59,22 @@ try {
           assert.ok(await item.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1}), 'nav item clipped');
         }
       });
+      if(screenshotDir && [375,1280].includes(width) && ['STUDENT','FACULTY'].includes(role)) {
+        await page.evaluate(()=>window.scrollTo(0,0));
+        await page.screenshot({path:screenshotDir+'/'+role.toLowerCase()+'-'+width+'.png',animations:'disabled'});
+      }
+      await check(label+' every nav view fits and is active', async()=>{
+        const items=await page.locator('.nav-item:visible').all();
+        for(const item of items){
+          await item.focus();
+          await item.press('Enter');
+          assert.equal(await item.getAttribute('aria-current'),'page');
+          assert.equal(await page.locator('.view-pane:visible').count(),1);
+          assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1), 'view overflows: '+await item.innerText());
+        }
+        await items[0].focus();
+        await items[0].press('Enter');
+      });
       await check(label+' native keyboard navigation', async()=>{
         const first=page.locator('.nav-item:visible').first();
         await first.focus();
@@ -75,6 +92,18 @@ try {
           assert.equal(await page.locator('#counter-absent').innerText(),'0');
         });
         await check(label+' initial dialog hidden', async()=>assert.equal(await page.locator('.modal-overlay').first().evaluate(e=>getComputedStyle(e).display),'none'));
+        await check(label+' correction button retains focus', async()=>{
+          await page.evaluate(()=>{renderCorrectionChips();document.querySelector('#correction-modal').style.display='flex';});
+          const chip=page.locator('#corr-students-grid .student-chip').first();
+          await chip.focus();
+          const initial=await chip.getAttribute('aria-pressed');
+          await chip.press('Space');
+          assert.notEqual(await chip.getAttribute('aria-pressed'),initial);
+          assert.equal(await chip.evaluate(e=>document.activeElement===e),true);
+          await chip.press('Space');
+          assert.equal(await chip.getAttribute('aria-pressed'),initial);
+          await page.evaluate(()=>closeCorrectionModal());
+        });
       }
     }
     await check(width+' sign out reachable', async()=>{
