@@ -7,6 +7,8 @@
 
 ## 0. Design Direction & Principles
 
+See the [ERP competitor benchmark and design contract](competitor-benchmark.md) for current role-specific, mobile-first patterns and the issue map. Existing implementation and planned features must be distinguished; preserve contributor ownership.
+
 OpenAttend is a high-speed, modern **Native Attendance ERP System**. The user experience prioritizes:
 1. **Ultra-Fast Classroom Marking (<10 Seconds):** Faculty should never spend more than 10 seconds recording attendance for 70+ students.
 2. **Instant Student Status Clarity:** Every student dashboard screen must answer *"Am I above 75%?"* within two seconds.

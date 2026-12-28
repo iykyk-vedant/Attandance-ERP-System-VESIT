@@ -287,8 +287,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--state-safe);
-      animation: pulse-glow 2s infinite ease-in-out;
+      background: var(--state-neutral);
     }
 
     @keyframes pulse-glow {
@@ -1005,13 +1004,6 @@
       background: var(--bg-surface-2);
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-      aside.sidebar { width: 100%; height: 60px; top: auto; bottom: 0; border-right: none; border-top: 1px solid var(--border-subtle); flex-direction: row; padding: 0 1rem; }
-      main.main-content { margin-left: 0; margin-bottom: 60px; }
-      .brand-header, .nav-section-title, .sidebar-footer, .user-profile-bar { display: none; }
-      .topbar-logo-mobile { display: block !important; }
-      .nav-section { display: flex; width: 100%; justify-content: space-around; margin: 0; }
     /* ERP High-Speed Absentees Chip Grid */
     .chip-grid {
       display: grid;
@@ -1162,6 +1154,122 @@
       gap: 1.25rem;
     }
 
+    /* Responsive shell: retain the same actions and data on narrow screens. */
+    .app-shell { width: 100%; }
+    .view-pane, .form-group, .hero-metrics { min-width: 0; }
+    .hero-ring-card { gap: 1.5rem; padding: 1.5rem; }
+    .ring-center-val { font-size: 32px; }
+    #pane-faculty-marking > .admin-hero-banner { display: none; }
+    .ring-wrapper { flex: 0 0 140px; }
+    .stats-kpi-grid { flex-wrap: wrap; gap: 1rem 2rem; }
+    .student-info-row, .sc-footer { flex-wrap: wrap; }
+    .student-info-row, .sc-header { overflow-wrap: anywhere; }
+    .subject-card { box-shadow: var(--shadow-sm); }
+    .sc-header { gap: 0.75rem; }
+    .sc-pct { white-space: nowrap; }
+    .cards-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+    .form-input, .form-select { width: 100%; min-width: 0; }
+    .nav-item {
+      background: transparent;
+      border: 0;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      font-weight: 500;
+      min-height: 44px;
+    }
+    .student-chip { font: inherit; text-align: left; min-height: 52px; }
+    .chip-name { white-space: normal; overflow-wrap: anywhere; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .mobile-signout { display: none; }
+    .mobile-signout[hidden] { display: none !important; }
+    .auth-card { max-height: calc(100dvh - 3rem); overflow-y: auto; }
+    .auth-overlay { overflow-y: auto; }
+    @media screen and (max-width: 768px) {
+      aside.sidebar {
+        width: 100%;
+        height: auto;
+        top: auto;
+        bottom: 0;
+        border-right: none;
+        border-top: 1px solid var(--border-subtle);
+        flex-direction: row;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.3rem 0.5rem calc(0.3rem + env(safe-area-inset-bottom));
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+      }
+      main.main-content { margin-left: 0; margin-bottom: calc(76px + env(safe-area-inset-bottom)); }
+      .brand-header, .nav-section-title, .sidebar-footer, .user-profile-bar { display: none !important; }
+      .nav-section { display: flex; flex: 0 0 auto; margin: 0; gap: 0.25rem; }
+      .nav-item {
+        width: auto;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        min-width: 64px;
+        max-width: 106px;
+        min-height: 52px;
+        white-space: normal;
+        padding: 0.35rem 0.45rem;
+        gap: 0.2rem;
+        font-size: 11px;
+        line-height: 1.25;
+      }
+      .nav-item.active { border-left: none; border-bottom: 3px solid var(--accent); }
+      header.topbar { position: static; height: auto; padding: 0.75rem 1rem; flex-wrap: wrap; gap: 0.75rem; }
+      .topbar-left, .topbar-right { min-width: 0; gap: 0.5rem; }
+      .topbar-left { width: 100%; }
+      .topbar-right { flex-wrap: wrap; }
+      .topbar-logo-mobile { display: block; flex-shrink: 0; }
+      .page-title { font-size: 1rem; overflow-wrap: anywhere; }
+      .topbar-right { width: 100%; justify-content: space-between; }
+      .sync-pulse-bar { font-size: 11px; min-width: 0; flex: 1 1 100px; }
+      .mobile-signout, .theme-toggle-btn { display: inline-flex; align-items: center; min-height: 44px; }
+      .content-viewport { padding: 1rem; gap: 1rem; }
+      .view-pane { gap: 1rem; }
+      .hero-ring-card { padding: 1rem; flex-wrap: wrap; align-items: center; gap: 1rem; }
+      .ring-wrapper { flex: 0 0 116px; width: 116px; height: 116px; margin: 0 auto; }
+      .ring-wrapper svg { width: 116px; height: 116px; }
+      .ring-center-val { font-size: 26px; }
+      .ring-center-lbl { font-size: 10px; }
+      .hero-metrics { flex: 1 1 150px; gap: 0.75rem; }
+      .stats-kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+      .student-name { font-size: 1.25rem; }
+      .predictor-callout-card, .subject-card, .form-panel { padding: 1rem; }
+      .form-panel { max-width: 100%; }
+      .form-panel:has(.column-preview-table), #printable-defaulter-notice { overflow-x: auto; }
+      .column-preview-table { min-width: 600px; }
+      .roll-call-row { flex-wrap: wrap; gap: 0.4rem 0.75rem; padding: 0.75rem; }
+      .rc-date, .rc-status { width: auto; }
+      .rc-subject, .rc-detail { min-width: 0; overflow-wrap: anywhere; }
+      .sub-tabs { flex-wrap: wrap; }
+      .admin-hero-banner { display: none; }
+      .chip-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 0.5rem; }
+      .counter-bar-card { top: 0; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem; }
+      .counter-stat { flex: 1 1 20%; min-width: 62px; }
+      .counter-val { font-size: 1.2rem; }
+      .counter-bar-card > div[style*="width: 1px"] { display: none; }
+      .counter-bar-card > div:last-child { flex: 1 1 100%; }
+      .counter-bar-card .btn { width: 100%; }
+      .btn, .sub-tab-btn, .quick-chip-btn, .auth-tab-btn { min-height: 44px; }
+      .form-input, .form-select { min-height: 44px; font-size: 16px; }
+      .auth-overlay { padding: 0.75rem; }
+      .auth-card { padding: 1rem; gap: 0.75rem; max-height: calc(100dvh - 1.5rem); }
+      .auth-brand-logo-wrap { width: 72px; height: 72px; }
+      .auth-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      .modal-card { padding: 1rem; max-height: calc(100dvh - 2rem); }
+      #chip-filter-search { width: 100%; max-width: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+
     /* Defaulter notice A4 printable styles */
     @media print {
       body * { visibility: hidden; }
@@ -1190,31 +1298,31 @@
       <!-- Student Navigation Group -->
       <div class="nav-section" id="student-nav-group">
         <div class="nav-section-title">STUDENT</div>
-        <div class="nav-item active" onclick="switchView('dashboard', this)"><span>📊</span> Dashboard</div>
-        <div class="nav-item" onclick="switchView('analytics', this)"><span>📈</span> Analytics</div>
-        <div class="nav-item" onclick="switchView('predictor', this)"><span>⚡</span> Predictor</div>
-        <div class="nav-item" onclick="switchView('history', this)"><span>📜</span> History</div>
-        <div class="nav-item" onclick="switchView('notifications', this)"><span>🔔</span> Notifications</div>
+        <button type="button" class="nav-item active" aria-current="page" onclick="switchView('dashboard', this)"><span>📊</span> Dashboard</button>
+        <button type="button" class="nav-item" onclick="switchView('analytics', this)"><span>📈</span> Analytics</button>
+        <button type="button" class="nav-item" onclick="switchView('predictor', this)"><span>⚡</span> Predictor</button>
+        <button type="button" class="nav-item" onclick="switchView('history', this)"><span>📜</span> History</button>
+        <button type="button" class="nav-item" onclick="switchView('notifications', this)"><span>🔔</span> Notifications</button>
       </div>
 
       <!-- Faculty Navigation Group -->
       <div class="nav-section" id="faculty-nav-group" style="display: none;">
         <div class="nav-section-title">CLASSROOM ATTENDANCE</div>
-        <div class="nav-item active" onclick="switchView('faculty-marking', this)"><span>⚡</span> Mark Attendance</div>
-        <div class="nav-item" onclick="switchView('faculty-history', this)"><span>📜</span> Sessions & 48h Edit</div>
+        <button type="button" class="nav-item active" onclick="switchView('faculty-marking', this)"><span>⚡</span> Mark Attendance</button>
+        <button type="button" class="nav-item" onclick="switchView('faculty-history', this)"><span>📜</span> Sessions & 48h Edit</button>
       </div>
 
       <!-- Class Teacher Navigation Group -->
       <div class="nav-section" id="ct-nav-group" style="display: none;">
         <div class="nav-section-title">DIVISION MGMT</div>
-        <div class="nav-item" onclick="switchView('ct-defaulters', this)"><span>📑</span> Defaulter Notice (<75%)</div>
-        <div class="nav-item" onclick="switchView('admin-roster', this)"><span>👥</span> Master Roster Upload</div>
+        <button type="button" class="nav-item" onclick="switchView('ct-defaulters', this)"><span>📑</span> Defaulter Notice (<75%)</button>
+        <button type="button" class="nav-item" onclick="switchView('admin-roster', this)"><span>👥</span> Master Roster Upload</button>
       </div>
 
       <!-- Admin Navigation Group -->
       <div class="nav-section" id="admin-nav-group" style="display: none;">
         <div class="nav-section-title">ADMIN AUDIT</div>
-        <div class="nav-item" onclick="switchView('admin-logs', this)"><span>📋</span> Audit Logs</div>
+        <button type="button" class="nav-item" onclick="switchView('admin-logs', this)"><span>📋</span> Audit Logs</button>
       </div>
 
       <!-- Sidebar User Profile Bar -->
@@ -1314,9 +1422,10 @@
         <div class="topbar-right">
           <div class="sync-pulse-bar">
             <div class="pulse-dot"></div>
-            <span id="sync-pulse-text">Synced 4m ago • Google Sheets API</span>
+            <span id="sync-pulse-text">Attendance workspace</span>
           </div>
           <button class="theme-toggle-btn" onclick="toggleTheme()">🌗 Theme</button>
+          <button type="button" id="mobile-signout" class="theme-toggle-btn mobile-signout" onclick="handleLogout()" hidden>Sign out</button>
         </div>
       </header>
 
@@ -2064,24 +2173,24 @@
       if (adminNav) adminNav.style.display = 'none';
 
       if (role === 'FACULTY') {
-        if (facultyNav) facultyNav.style.display = 'block';
+        if (facultyNav) facultyNav.style.display = '';
         document.getElementById('btn-role-faculty')?.classList.add('active');
         switchView('faculty-marking', facultyNav.querySelector('.nav-item'));
         loadFacultyCohort();
       } else if (role === 'CLASS_TEACHER') {
-        if (facultyNav) facultyNav.style.display = 'block';
-        if (ctNav) ctNav.style.display = 'block';
+        if (facultyNav) facultyNav.style.display = '';
+        if (ctNav) ctNav.style.display = '';
         document.getElementById('btn-role-ct')?.classList.add('active');
         switchView('ct-defaulters', ctNav.querySelector('.nav-item'));
         renderDefaultersTable();
       } else if (role === 'ADMIN' || role === 'SUPER_ADMIN') {
-        if (facultyNav) facultyNav.style.display = 'block';
-        if (ctNav) ctNav.style.display = 'block';
-        if (adminNav) adminNav.style.display = 'block';
+        if (facultyNav) facultyNav.style.display = '';
+        if (ctNav) ctNav.style.display = '';
+        if (adminNav) adminNav.style.display = '';
         document.getElementById('btn-role-admin')?.classList.add('active');
         switchView('admin-roster', ctNav.querySelectorAll('.nav-item')[1]);
       } else {
-        if (studentNav) studentNav.style.display = 'block';
+        if (studentNav) studentNav.style.display = '';
         document.getElementById('btn-role-student')?.classList.add('active');
         switchView('dashboard', studentNav.querySelector('.nav-item'));
       }
@@ -2089,11 +2198,11 @@
 
     function switchView(viewId, el) {
       document.querySelectorAll('.view-pane').forEach(pane => pane.style.display = 'none');
-      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(item => { item.classList.remove('active'); item.removeAttribute('aria-current'); });
       
       const targetPane = document.getElementById('pane-' + viewId);
       if (targetPane) targetPane.style.display = 'flex';
-      if (el) el.classList.add('active');
+      if (el) { el.classList.add('active'); el.setAttribute('aria-current', 'page'); }
 
       const titles = {
         'dashboard': 'Student Dashboard',
@@ -2101,11 +2210,11 @@
         'predictor': 'Attendance Predictor',
         'history': 'Attendance History',
         'notifications': 'Notifications',
-        'faculty-marking': 'Faculty — Live Classroom Attendance (Absentees Mode)',
-        'faculty-history': 'Faculty — Recorded Sessions & 48h Corrections',
-        'ct-defaulters': 'Class Teacher — Defaulter Notice (<75%)',
-        'admin-roster': 'Admin — Master Roster Import',
-        'admin-logs': 'Admin — System Audit Logs'
+        'faculty-marking': 'Mark attendance',
+        'faculty-history': 'Session history',
+        'ct-defaulters': 'Defaulter report',
+        'admin-roster': 'Roster import',
+        'admin-logs': 'Audit log'
       };
       document.getElementById('view-title').textContent = titles[viewId] || 'OpenAttend';
 
@@ -2219,16 +2328,18 @@
 
       currentCohort.forEach(s => {
         const isAbsent = absentStudentIds.has(s.studentId);
-        const chip = document.createElement('div');
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.setAttribute('aria-pressed', String(isAbsent));
         chip.className = 'student-chip' + (isAbsent ? ' chip-absent' : '');
         chip.id = 'chip-' + s.studentId;
         chip.onclick = () => toggleStudentAbsent(s.studentId);
 
         chip.innerHTML = `
-          <div class="chip-left">
+          <span class="chip-left">
             <span class="chip-roll font-mono">${s.rollNo} • ${s.batch || 'Div'}</span>
             <span class="chip-name">${s.name}</span>
-          </div>
+          </span>
           <span class="chip-badge ${isAbsent ? 'badge-absent' : 'badge-present'}">
             ${isAbsent ? '❌ Absent' : '✅ Present'}
           </span>
@@ -2247,6 +2358,7 @@
       const chip = document.getElementById('chip-' + studentId);
       if (chip) {
         const isAbsent = absentStudentIds.has(studentId);
+        chip.setAttribute('aria-pressed', String(isAbsent));
         chip.className = 'student-chip' + (isAbsent ? ' chip-absent' : '');
         const badge = chip.querySelector('.chip-badge');
         if (badge) {
@@ -2507,7 +2619,9 @@
 
       currentCohort.forEach(s => {
         const isAbsent = corrAbsentStudentIds.has(s.studentId);
-        const chip = document.createElement('div');
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.setAttribute('aria-pressed', String(isAbsent));
         chip.className = 'student-chip' + (isAbsent ? ' chip-absent' : '');
         chip.onclick = () => {
           if (corrAbsentStudentIds.has(s.studentId)) {
@@ -2515,14 +2629,18 @@
           } else {
             corrAbsentStudentIds.add(s.studentId);
           }
+          const index = Array.from(grid.children).indexOf(chip);
+
           renderCorrectionChips();
+
+          grid.children[index]?.focus();
         };
 
         chip.innerHTML = `
-          <div class="chip-left">
+          <span class="chip-left">
             <span class="chip-roll font-mono">${s.rollNo}</span>
             <span class="chip-name" style="font-size: 12px;">${s.name}</span>
-          </div>
+          </span>
           <span class="chip-badge ${isAbsent ? 'badge-absent' : 'badge-present'}" style="font-size: 10px;">
             ${isAbsent ? '❌ Absent' : '✅ Present'}
           </span>
@@ -2899,6 +3017,7 @@
       document.getElementById('user-name-display').textContent = session.name || session.email;
       document.getElementById('user-role-display').textContent = `${session.role} • ${session.rollNo || ''}`;
       document.getElementById('user-profile-bar').style.display = 'flex';
+      document.getElementById('mobile-signout').hidden = false;
 
       toggleRole(session.role);
     }
@@ -2915,6 +3034,7 @@
       localStorage.removeItem('openattend_session');
 
       document.getElementById('user-profile-bar').style.display = 'none';
+      document.getElementById('mobile-signout').hidden = true;
       document.getElementById('auth-email-input').value = '';
       document.getElementById('auth-password-input').value = '';
       hideAuthError();
